@@ -1,0 +1,46 @@
+
+services:
+  shredstore-app:
+    build: .
+    container_name: shredstore_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app:z
+      - /app/node_modules
+    environment:
+      DATABASE_URL: postgresql://shredstore:shredstore_dev@shredstore-db:5432/shredstore?schema=public
+    depends_on:
+      shredstore-db:
+        condition: service_healthy
+
+  shredstore-db:
+    image: postgres:17-alpine
+    container_name: shredstore_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shredstore
+      POSTGRES_PASSWORD: shredstore_dev
+      POSTGRES_DB: shredstore
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data:Z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shredstore -d shredstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  shredstore-adminer:
+    image: adminer:latest
+    container_name: shredstore_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - shredstore-db
+
+volumes:
+  postgres_data:
