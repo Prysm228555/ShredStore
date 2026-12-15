@@ -10,8 +10,6 @@
   <img src="https://img.shields.io/badge/Next.JS-000000?logo=next.js" alt="Next.JS">
   <img src="https://img.shields.io/badge/Status-In%20Development-orange" alt="En développement">
 </p>
- 
----
 
 ## Présentation
 
@@ -44,7 +42,18 @@ Organisation du projet :
 ```text
 ShredStore/
 │
-└── README.md               # Documentation du projet
+├── public/                 # Assets statiques
+├── src/                    # Sources de l'application
+│   └── app/                # Routeur d'application
+│
+├── .gitignore              # fichiers et dossiers ignoré par git
+├── LICENCE                 # Licence du projet
+├── README.md               # Documentation du projet
+├── eslint.config.mjs       # Configuration ESLint
+├── next.config.ts          # Configuration de Next
+├── package-lock.json       # snapshot de package.json
+├── package.json            # Dépendances et scripts du projet
+└── tsconfig.json           # Configuration de TypeScript
 ```
 
 *Cette arborescence pourra évoluer au cours du développement.*
