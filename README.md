@@ -1,0 +1,74 @@
+# ShredStore
+
+<p align="center">
+  <strong>Bikeshop en ligne</strong>
+  <br>
+  Projet de développement | Apprentissage de Next.JS
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.JS-000000?logo=next.js" alt="Next.JS">
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange" alt="En développement">
+</p>
+ 
+---
+
+## Présentation
+
+**ShredStore** est un faux site de e-commerce (impossibilité de réellement passer des achats) sur le thème du vtt.
+
+Le site permetra de trouver des vélos, des équipements, etc... et de les "acheter" (toute les étapes d'achats, sauf le payement).
+
+Ce projet est réaliser dans le but **d'apprendre à utiliser Next.JS**.
+
+## Fonctionnalités
+
+- Une page d'acceuil 
+- Une page catalogue listant tout les articles
+- Une page par article
+- (Un panier)
+
+## Technologies utilisées
+
+| Technologie | Utilisation |
+|---|---|
+| Next.JS | Framework |
+| HTML5 | Structure des interfaces |
+| CSS3 | Mise en forme |
+| JavaScript | Interactions côté client |
+
+## Structure du projet
+
+Organisation du projet :
+
+```text
+ShredStore/
+│
+└── README.md               # Documentation du projet
+```
+
+*Cette arborescence pourra évoluer au cours du développement.*
+
+## Licence
+
+Ce projet est distribué sous licence **MIT**.
+
+Vous êtes libre de :
+- Utiliser le code source.
+- Copier et modifier le projet.
+- Distribuer le projet et ses versions modifiées.
+- Utiliser le projet à des fins personnelles ou commerciales.
+
+La seule condition est de conserver la notice de copyright et le texte de la licence dans les copies ou distributions du projet.
+
+Consultez le fichier [`LICENSE`](LICENSE) pour obtenir le texte complet de la licence.
+
+Copyright (c) 2026 - Prysm228555
+
+---
+
+<p align="center">
+  <strong>Développé avec 💜 par un humain.</strong>
+  <br/>
+  Aucune IA ne sera utilisé pour réaliser ce projet
+</p>
