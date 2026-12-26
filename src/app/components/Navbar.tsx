@@ -7,10 +7,10 @@ import Image from "next/image";
 export function Navbar() {
     const pathname = usePathname()
     return(
-        <nav className="flex w-dvw pl-2 pr-4">
+        <nav className="flex pl-2 pr-4 w-full bg-white/50 bg-clip-padding backdrop-filter backdrop-blur-sm border-b border-gray-100/50 shadow-[0px_3px_10px_0px_rgba(0,0,0,0.15)]">
             <Link href={"/"}>
                 <Image 
-                    className="dark:invert" 
+                    className="invert"
                     src={"/logo.webp"} 
                     alt="ShredStore Logo" 
                     width={75} 
