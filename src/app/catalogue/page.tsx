@@ -8,7 +8,7 @@ export default function Home() {
             <div className="w-3/4 mx-auto my-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  2xl:grid-cols-4 gap-4">
                 <Item title="Test1" description="Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque." image="/background.webp" href="/" />
                 <Item title="Test2" description="Ceci est un Item de test" image="/background.webp" href="/" />
-                <Item title="Test3" description="Ceci est un Item de test" image="/background.webp" href="/" />
+                <Item title="Test3" description="Ceci est un Item de test" image="/icon.webp" href="/" />
                 <Item title="Test4" description="Ceci est un Item de test" image="/background.webp" href="/" />
                 <Item title="Test5" description="Ceci est un Item de test" image="/background.webp" href="/" />
                 <Item title="Test6" description="Ceci est un Item de test" image="/background.webp" href="/" />
