@@ -134,3 +134,7 @@ export const catalogueItems: CatalogueItem[] = [
         price: 124.90,
     }
 ]
+
+export function getCatalogueItem(id: string) {
+    return catalogueItems.find((item) => item.id === id)
+}
