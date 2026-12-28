@@ -54,7 +54,7 @@ export default async function CatalogueItemPage(
                         </dl>
 
                         <div className="mt-auto pt-8">
-                            <Button text={"Acheter cet article"} color={"none"} textColor={"black"} href={`buy/${item.id}`} className="hover:bg-black hover:text-white hover:border-black" />
+                            <Button text={"Acheter cet article"} color={"none"} textColor={"black"} href={`/buy/${item.id}`} className="hover:bg-black hover:text-white hover:border-black" />
                         </div>
                     </div>
                 </article>
