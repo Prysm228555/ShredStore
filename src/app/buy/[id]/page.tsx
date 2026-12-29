@@ -37,7 +37,7 @@ export default async function PurchaseItemPage(
 
                 <div className="grid grid-cols-1 gap-6 mt-6 lg:grid-cols-2">
                     <section className="h-fit rounded-3xl border border-gray-100/50 bg-white/50 p-6 shadow-[0px_3px_10px_2px_rgba(0,0,0,0.25)] backdrop-blur-sm">
-                        <Image src={item.image} alt={item.title} width={700} height={500} className="h-72 w-full rounded-2xl object-cover" />
+                        <Image src={item.image} alt={item.title} width={700} height={500} className="h-fit max-h-100 w-full rounded-2xl object-cover" />
                         <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-600">Article sélectionné</p>
                         <h1 className="mt-1 text-3xl font-bold">{item.title}</h1>
                         <p className="mt-3 text-gray-700">{item.description}</p>
