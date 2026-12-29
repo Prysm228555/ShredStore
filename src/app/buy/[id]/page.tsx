@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { Button, BackButton } from "@/app/components/Buttons";
+import { BackButton } from "@/app/components/Buttons";
 import { Navbar } from "@/app/components/Navbar";
 import { catalogueItems, getCatalogueItem } from "@/app/data/catalogue";
 import { notFound } from "next/navigation";
+import { sendPurchaseReceipt } from "@/app/lib/mail/receipt";
 
 // Generates static params for catalogue items
 export function generateStaticParams() {
@@ -25,6 +26,7 @@ export default async function PurchaseItemPage(
         style: "currency",
         currency: "EUR"
     });
+    const sendReceipt = sendPurchaseReceipt.bind(null, item);
 
     // Page code
     return (
@@ -49,7 +51,7 @@ export default async function PurchaseItemPage(
                         <h2 className="text-3xl font-bold">Informations de paiement</h2>
                         <p className="mt-2 text-sm text-gray-700">Formulaire de démonstration. Aucun paiement ne sera effectué.</p>
 
-                        <form className="mt-8">
+                        <form action={sendReceipt} className="mt-8">
                             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <label className="flex flex-col gap-2 text-sm font-semibold md:col-span-2">
                                     Nom du titulaire*
@@ -155,8 +157,8 @@ export default async function PurchaseItemPage(
                                 </label>
                             </div>
 
-                            <button type="button" disabled className="mt-8 w-full cursor-not-allowed rounded-full bg-gray-400 px-5 py-3 font-semibold text-white">
-                                Paiement désactivé
+                            <button type="submit" className="mt-8 w-full rounded-full bg-black px-5 py-3 font-semibold text-white transition hover:bg-gray-800">
+                                Payer
                             </button>
                         </form>
                     </section>
