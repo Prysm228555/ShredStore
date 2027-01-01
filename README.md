@@ -43,15 +43,31 @@ Organisation du projet :
 ShredStore/
 │
 ├── public/                 # Assets statiques
+│   ├── background.webp     # Image d'arrière-plan
+│   ├── icon.webp           # Icône du projet
+│   └── logo.webp           # Logo du projet
 ├── src/                    # Sources de l'application
 │   └── app/                # Routeur d'application
+│       ├── buy/[id]/       # Page et formulaire d'achat
+│       ├── catalogue/      # Catalogue et fiches produits
+│       ├── components/     # Composants réutilisables
+│       ├── data/           # Données du catalogue
+│       ├── lib/mail/       # Gestion des emails
+│       ├── thank-you/      # Page de confirmation
+│       ├── globals.css     # Styles globaux
+│       ├── layout.tsx      # Mise en page principale
+│       └── page.tsx        # Page d'accueil
 │
-├── .gitignore              # fichiers et dossiers ignoré par git
-├── LICENCE                 # Licence du projet
+├── .env.exemple            # Exemple de configuration des variables d'environnement
+├── .gitignore              # Fichiers et dossiers ignorés par git
+├── AGENTS.md               # Instructions pour les agents
+├── LICENSE                 # Licence du projet
 ├── README.md               # Documentation du projet
 ├── eslint.config.mjs       # Configuration ESLint
 ├── next.config.ts          # Configuration de Next
+├── next-env.d.ts           # Types générés par Next
 ├── package-lock.json       # snapshot de package.json
+├── pnpm-lock.yaml          # Lockfile pnpm
 ├── package.json            # Dépendances et scripts du projet
 └── tsconfig.json           # Configuration de TypeScript
 ```
