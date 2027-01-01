@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation";
-import { Button } from "@/app/components/Buttons";
+import { Button, MainActionButton } from "@/app/components/Buttons";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -28,7 +28,7 @@ export function Item({ title, description, image, href, price }: itemProps) {
             </p>
             <div className="w-full flex justify-between">
                 <Button text={"Détails"} color={"none"} textColor={"black"} href={`catalogue/${href}`} className="hover:bg-black hover:text-white hover:border-black" />
-                <Button text={"Acheter"} color={"none"} textColor={"black"} href={`buy/${href}`} className="hover:bg-black hover:text-white hover:border-black" />
+                <MainActionButton text={"Acheter"} color={"none"} textColor={"black"} href={`buy/${href}`} />
             </div>
         </div>
     )
