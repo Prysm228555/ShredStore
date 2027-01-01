@@ -1,8 +1,20 @@
 import Link from "next/link"
 import { Navbar } from "@/app/components/Navbar"
 import { MainActionButton } from "@/app/components/Buttons"
+import { cookies } from "next/headers"
+import { redirect } from "next/navigation"
+
+export const instant = false
 
 export default async function ThankYouPage() {
+     const cookieStore = await cookies()
+     const confirmation = cookieStore.get("purchase-confirmation")
+
+     // Without the cookie redirect to homepage
+     if (confirmation?.value !== "allowed") {
+          redirect("/")
+     }
+
      return (
           <div className="bg-[url(/background.webp)] bg-top bg-cover bg-no-repeat bg-fixed h-dvh overflow-scroll">
                <Navbar />

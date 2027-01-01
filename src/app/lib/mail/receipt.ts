@@ -3,6 +3,7 @@
 import nodemailer from "nodemailer"
 import type { CatalogueItem } from "@/app/data/catalogue"
 import { redirect } from "next/navigation"
+import { cookies } from "next/headers"
 
 const SMTP_PORT = Number(process.env.SMTP_PORT ?? 465)
 
@@ -73,6 +74,16 @@ export async function sendPurchaseReceipt(item: CatalogueItem, formData: FormDat
           itemImage: item.image,
           itemPrice: item.price,
           purchaseDate: new Date(),
+     })
+
+     // create a temporary cookie to access the thank-you page
+     const cookieStore = await cookies()
+     cookieStore.set("purchase-confirmation", "allowed", {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          maxAge: 60,
+          path: "/",
      })
 
      // Redirect to the thank-you page
