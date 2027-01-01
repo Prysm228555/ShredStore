@@ -2,6 +2,7 @@
 
 import nodemailer from "nodemailer"
 import type { CatalogueItem } from "@/app/data/catalogue"
+import { redirect } from "next/navigation"
 
 const SMTP_PORT = Number(process.env.SMTP_PORT ?? 465)
 
@@ -73,6 +74,9 @@ export async function sendPurchaseReceipt(item: CatalogueItem, formData: FormDat
           itemPrice: item.price,
           purchaseDate: new Date(),
      })
+
+     // Redirect to the thank-you page
+     redirect("/thank-you")
 }
 
 export default async function sendReceiptMail(data: ReceiptMailData): Promise<void> {
